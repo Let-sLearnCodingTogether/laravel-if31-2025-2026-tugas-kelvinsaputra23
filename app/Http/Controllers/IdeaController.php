@@ -2,70 +2,51 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Idea;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Idea;
 
 class IdeaController extends Controller
 {
-    // Lihat semua ide milik user login
     public function index()
     {
-        $ideas = Idea::where('user_id', Auth::id())->get();
-        return response()->json($ideas);
+        return Idea::all();
     }
 
-    // Simpan ide baru
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'status' => 'nullable|string',
-            'priority' => 'nullable|string',
+        $request->validate([
+            'title' => 'required',
+            'description' => 'required',
+            'status' => 'required',
+            'priority' => 'required',
         ]);
 
-        $validated['user_id'] = Auth::id();
-        $idea = Idea::create($validated);
+        $idea = Idea::create([
+            'title' => $request->title,
+            'description' => $request->description,
+            'status' => $request->status,
+            'priority' => $request->priority,
+            'user_id' => $request->user()->id,
+        ]);
 
-        return response()->json(['message' => 'Idea created successfully', 'data' => $idea]);
+        return response()->json($idea, 201);
     }
 
-    // Lihat ide tertentu (hanya pemilik)
     public function show($id)
     {
-        $idea = Idea::where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+        return Idea::findOrFail($id);
+    }
 
+    public function update(Request $request, $id)
+    {
+        $idea = Idea::findOrFail($id);
+        $idea->update($request->all());
         return response()->json($idea);
     }
 
-    // Update ide (hanya pemilik)
-    public function update(Request $request, $id)
-    {
-        $idea = Idea::where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
-
-        $validated = $request->validate([
-            'title' => 'sometimes|string|max:255',
-            'description' => 'nullable|string',
-            'status' => 'nullable|string',
-            'priority' => 'nullable|string',
-        ]);
-
-        $idea->update($validated);
-        return response()->json(['message' => 'Idea updated successfully', 'data' => $idea]);
-    }
-
-    // Hapus ide (hanya pemilik)
     public function destroy($id)
     {
-        $idea = Idea::where('id', $id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
-
+        $idea = Idea::findOrFail($id);
         $idea->delete();
         return response()->json(['message' => 'Idea deleted successfully']);
     }
