@@ -1,0 +1,99 @@
+{
+  "name": "Laravel Ideas API",
+  "version": "1.0",
+  "requests": [
+    {
+      "name": "Register",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/register",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Kelvin\",\n  \"email\": \"kelvin@example.com\",\n  \"password\": \"123456\",\n  \"password_confirmation\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/login",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"kelvin@example.com\",\n  \"password\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "Profile",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/profile",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Get All Ideas",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/ideas",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Create Idea",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/ideas",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" },
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"title\": \"Ide Pertama\",\n  \"description\": \"Ini ide pertama saya\",\n  \"status\": \"pending\",\n  \"priority\": \"high\"\n}"
+      }
+    },
+    {
+      "name": "Get Single Idea",
+      "method": "GET",
+      "url": "http://127.0.0.1:8000/api/ideas/1",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Update Idea",
+      "method": "PUT",
+      "url": "http://127.0.0.1:8000/api/ideas/1",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" },
+        { "key": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"done\",\n  \"priority\": \"medium\"\n}"
+      }
+    },
+    {
+      "name": "Delete Idea",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:8000/api/ideas/1",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    },
+    {
+      "name": "Logout",
+      "method": "POST",
+      "url": "http://127.0.0.1:8000/api/logout",
+      "headers": [
+        { "key": "Authorization", "value": "Bearer {{token}}" }
+      ]
+    }
+  ],
+  "variables": [
+    { "key": "token", "value": "" }
+  ]
+}
